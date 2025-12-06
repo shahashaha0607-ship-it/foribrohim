@@ -1,0 +1,155 @@
+/* Umumiy */
+:root{
+  --bg:#f5f9ff;
+  --card:#fff;
+  --accent:#ff6b6b;
+  --text:#223;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: "Comic Sans MS", "Comic Sans", cursive, Arial, sans-serif;
+  background: linear-gradient(180deg,#e8f1ff,#f5f9ff);
+  color:var(--text);
+}
+
+.wrap{
+  width:100%;
+  max-width:480px;
+  padding:18px;
+  background:var(--card);
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(30,60,90,0.08);
+  text-align:center;
+}
+
+/* Sarlavha */
+h1{
+  margin:6px 0 12px;
+  font-size:28px;
+}
+
+/* Bosqich xabari */
+#level-message{
+  font-size:20px;
+  color:#e67e22;
+  margin-bottom:10px;
+  min-height:28px;
+  font-weight:700;
+}
+
+/* Puzzle konteyner */
+.puzzle-container{
+  position:relative;
+  width:320px;
+  height:320px;
+  margin:0 auto 14px;
+  border-radius:10px;
+  overflow:hidden;
+  border: 4px solid #333;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* overlay = yopiq bo'laklar grid */
+.overlay{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+}
+
+/* Har bir bo'lak - dastlab qora */
+.overlay div{
+  background:#222; /* qora bo'lak */
+  border:2px solid #fff;
+  transition:opacity .35s ease, transform .35s ease, background .35s;
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ochilganda - shaffof bo'ladi */
+.overlay div.hidden{
+  background:transparent;
+  border:none;
+  opacity:0;
+  transform:scale(.98);
+  pointer-events:none;
+}
+
+/* Savol */
+#task{
+  font-size:30px; /* kattaroq */
+  margin:8px 0 10px;
+  color:#2c3e50;
+  font-weight:800;
+}
+
+/* Tugmalar (3 ta variant) */
+.answers{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+
+.ans-btn{
+  min-width:120px;
+  padding:12px 10px;
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 6px 12px rgba(0,0,0,0.12);
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+
+/* Uchta tugmaga alohida ranglar (xo‘sh, bolalar uchun) */
+.answers .ans-btn:nth-child(1){
+  background: linear-gradient(45deg,#ff6b6b,#ff9a9a);
+}
+.answers .ans-btn:nth-child(2){
+  background: linear-gradient(45deg,#4ecdc4,#59d0b4);
+}
+.answers .ans-btn:nth-child(3){
+  background: linear-gradient(45deg,#ffd166,#ffb86b);
+}
+
+.ans-btn:hover{ transform:scale(1.06); box-shadow:0 10px 18px rgba(0,0,0,0.18); }
+.ans-btn:active{ transform:scale(.98); }
+
+/* Notog'ri javob effekt */
+.ans-btn.wrong{
+  animation:shake .35s;
+  opacity:.7;
+}
+@keyframes shake{
+  0%{ transform:translateX(0) }
+  25%{ transform:translateX(-6px) }
+  50%{ transform:translateX(6px) }
+  75%{ transform:translateX(-4px) }
+  100%{ transform:translateX(0) }
+}
+
+/* Status */
+#status{
+  margin-top:8px;
+  font-size:14px;
+  color:#51627a;
+}
+
+/* Mobilga moslash */
+@media (max-width:420px){
+  .puzzle-container{ width:280px; height:280px; }
+  .ans-btn{ min-width:96px; font-size:18px; padding:10px; }
+  #task{ font-size:26px; }
+}

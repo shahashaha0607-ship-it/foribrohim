@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matematik Puzzle — Bosqichlar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>🧩 Matematik Puzzle</h1>
+
+    <!-- Bosqich haqida qisqa xabar -->
+    <div id="level-message" aria-live="polite"></div>
+
+    <!-- Puzzle rasm joyi -->
+    <div class="puzzle-container" aria-hidden="false">
+      <div class="overlay"></div>
+    </div>
+
+    <!-- Savol va tugmalar -->
+    <div class="question">
+      <p id="task">Savol: —</p>
+      <div class="answers">
+        <button class="ans-btn"></button>
+        <button class="ans-btn"></button>
+        <button class="ans-btn"></button>
+      </div>
+    </div>
+
+    <!-- Holat chiziq -->
+    <div id="status">1-bosqich · 0/9 bo'lak ochildi</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
